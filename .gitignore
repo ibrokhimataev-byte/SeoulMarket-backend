@@ -8,4 +8,6 @@ dist
 
 eslatmalar.txt
 
-uploads.DS_Store
+uploads
+
+.DS_Store
