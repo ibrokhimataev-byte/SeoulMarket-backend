@@ -1,0 +1,11 @@
+node_modules
+
+dist
+
+.env
+
+.vscode
+
+eslatmalar.txt
+
+uploads
