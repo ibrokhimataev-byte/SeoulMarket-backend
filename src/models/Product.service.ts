@@ -95,7 +95,7 @@ class ProductService {
   /** SSR */
   public async getAllProduct(): Promise<Product[]> {
     const result = await this.productModel.find().exec();
-    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+    if (!result || result.length === 0) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
     return result;
   }

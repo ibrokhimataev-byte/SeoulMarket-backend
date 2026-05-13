@@ -13,7 +13,7 @@ export interface Member{
     memberAddress?: string;
     memberDesc?: string;
     memberImage?:string;
-    memberpoints:number;
+    memberPoints:number;
     createdAt:Date;
     updatedAt:Date;
 
