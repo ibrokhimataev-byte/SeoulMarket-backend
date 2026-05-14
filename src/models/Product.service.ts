@@ -26,7 +26,9 @@ class ProductService {
   /** SPA */
 
   public async getProducts(inquiry: ProductInquiry): Promise<Product[]> {
-    const match: T = { productStatus: ProductStatus.PROCESS };
+    const match: T = {
+      productStatus: { $in: [ProductStatus.ACTIVE, ProductStatus.PROCESS] },
+    };
 
     if (inquiry.productCollection)
       match.productCollection = inquiry.productCollection;
@@ -62,7 +64,7 @@ class ProductService {
     let result = await this.productModel
       .findOne({
         _id: productId,
-        productStatus: ProductStatus.PROCESS,
+        productStatus: { $in: [ProductStatus.ACTIVE, ProductStatus.PROCESS] },
       })
       .exec();
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
@@ -95,7 +97,7 @@ class ProductService {
   /** SSR */
   public async getAllProduct(): Promise<Product[]> {
     const result = await this.productModel.find().exec();
-    if (!result || result.length === 0) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
     return result;
   }

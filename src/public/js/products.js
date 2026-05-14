@@ -1,23 +1,26 @@
 console.log("Products frontend javascript file");
+
+const volumeBasedCategories = ["SKINCARE", "HAIRCARE", "FRAGRANCE", "BODYCARE"];
+
 $(function () {
     $(".product-collection").on("change", () => {
         const selectedValue = $(".product-collection").val();
-       if(selectedValue === "DRINK") {
-         $("#product-collection").hide();
-         $("#product-volume").show();
+       if(volumeBasedCategories.includes(selectedValue)) {
+         $("#product-size-field").hide();
+         $("#product-volume-field").show();
        } else {
-         $("#product-volume").hide();
-         $("#product-collection").show();
+         $("#product-volume-field").hide();
+         $("#product-size-field").show();
        }    
     });
 
      $("#process-btn").on("click", () => {
-        $(".dish-container").slideToggle(500);
+        $(".product-form").slideToggle(500);
         $("#process-btn").css("display", "none")
     });  
 
      $("#cancel-btn").on("click", () => {
-        $(".dish-container").slideToggle(100);
+        $(".product-form").slideToggle(100);
         $("#process-btn").css("display", "flex")
     }); 
 });

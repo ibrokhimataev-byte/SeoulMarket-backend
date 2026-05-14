@@ -18,7 +18,7 @@ export enum Message {
     USED_NICK_PHONE = "You are inserting already used nick or phone!",
     TOKEN_CREATION_FAILED = "Token creation failed, Please try again!",
     NO_MEMBER_NICK = "NO member with that member nick!",
-    BLOCKED_USER = "You have been blocked, contact restaurant",
+    BLOCKED_USER = "You have been blocked, contact support",
     WRONG_PSSWORD = "Wrong password, pleace try again!",
     NOT_AUTHENTICATED = "You are not authenticated, Please login first!",
   

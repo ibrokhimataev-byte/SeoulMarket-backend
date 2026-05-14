@@ -11,7 +11,7 @@ const productSchema = new Schema(
     productStatus: {
       type: String,
       enum: ProductStatus,
-      default: ProductStatus.PAUSE,
+      default: ProductStatus.DRAFT,
     },
 
     productCollection: {
@@ -38,13 +38,13 @@ const productSchema = new Schema(
     productSize: {
       type: String,
       enum: ProductSize,
-      default: ProductSize.NORMAL,
+      default: ProductSize.STANDARD,
     },
 
     productVolume: {
       type: Number,
       enum: ProductVolume,
-      default: ProductVolume.ONE,
+      default: ProductVolume.ML_50,
     },
 
     productDesc: {

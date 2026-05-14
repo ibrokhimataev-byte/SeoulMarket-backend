@@ -47,13 +47,9 @@ function validateSignupForm() {
         return false;
     }
 
-    const memberImage = $(".member-image")?.get(0).files[0].name
-      ? $(".member-image").get(0).files[0].name
-      : null;
-      if(!memberImage) {
-        alert("Please insert restaurant image");
+    const memberImage = $(".member-image").get(0)?.files?.[0]?.name || null;
+    if(!memberImage) {
+        alert("Please insert store image");
         return false;
-      }
+    }
 }
-
-

@@ -1,98 +1,83 @@
 console.log("Home frontend javascript file");
 
-function fitElementToParent(el, padding) {
-  let timeout = null;
-
-  function resize() {
-    if (timeout) clearTimeout(timeout);
-    anime.set(el, { scale: 1 });
-     let pad = padding || 0,
-     parentEl = el.parentNode,
-     elOffsetWidth = el.offsetWidth - pad,
-     parentOffsetWidth = parentEl.offsetWidth,
-     ratio = parentOffsetWidth / elOffsetWidth;
-    timeout = setTimeout(anime.set(el, { scale: ratio }), 10);
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-}
-
 (function () {
-  const sphereEl = document.querySelector(".sphere-animation"),
-   spherePathEls = sphereEl.querySelectorAll(".sphere path"),
-   pathLength = spherePathEls.length,
-   animations = [];
+  if (typeof anime === "undefined") return;
 
-  fitElementToParent(sphereEl);
-
-  const breathAnimation = anime({
-    begin: function () {
-      for (let i = 0; i < pathLength; i++) {
-        animations.push(
-          anime({
-            targets: spherePathEls[i],
-            stroke: {
-              value: ["rgba(255,75,75,1)", "rgba(80,80,80,.35)"],
-              duration: 500,
-            },
-            translateX: [2, -4],
-            translateY: [2, -4],
-            easing: "easeOutQuad",
-            autoplay: false,
-          })
-        );
-      }
-    },
-    update: function (ins) {
-      animations.forEach(function (animation, i) {
-        let percent = (1 - Math.sin(i * 0.35 + 0.0022 * ins.currentTime)) / 2;
-        animation.seek(animation.duration * percent);
-      });
-    },
-    duration: Infinity,
-    autoplay: false,
-  });
-
-  const introAnimation = anime
+  anime
     .timeline({
-      autoplay: false,
+      easing: "easeOutExpo",
+      duration: 900,
+    })
+    .add({
+      targets: ".admin-nav",
+      opacity: [0, 1],
+      translateY: [-18, 0],
     })
     .add(
       {
-        targets: spherePathEls,
-        strokeDashoffset: {
-          value: [anime.setDashoffset, 0],
-          duration: 3900,
-          easing: "easeInOutCirc",
-          delay: anime.stagger(190, { direction: "reverse" }),
-        },
-        duration: 2000,
-        delay: anime.stagger(60, { direction: "reverse" }),
-        easing: "linear",
+        targets: ".eyebrow, .hero-copy h1, .hero-copy p, .hero-actions a",
+        opacity: [0, 1],
+        translateY: [28, 0],
+        delay: anime.stagger(90),
       },
-      0
+      "-=520"
+    )
+    .add(
+      {
+        targets: ".dashboard-preview .metric-card, .pulse-core",
+        opacity: [0, 1],
+        scale: [0.86, 1],
+        translateY: [26, 0],
+        delay: anime.stagger(120),
+      },
+      "-=620"
+    )
+    .add(
+      {
+        targets: ".quick-card",
+        opacity: [0, 1],
+        translateY: [24, 0],
+        delay: anime.stagger(100),
+      },
+      "-=520"
     );
 
-  const shadowAnimation = anime(
-    {
-      targets: "#sphereGradient",
-      x1: "25%",
-      x2: "25%",
-      y1: "0%",
-      y2: "75%",
-      duration: 30000,
-      easing: "easeOutQuint",
-      autoplay: false,
+  anime({
+    targets: ".orbit-one",
+    rotate: "360deg",
+    duration: 22000,
+    easing: "linear",
+    loop: true,
+  });
+
+  anime({
+    targets: ".orbit-two",
+    rotate: "-360deg",
+    duration: 18000,
+    easing: "linear",
+    loop: true,
+  });
+
+  anime({
+    targets: ".pulse-dot",
+    scale: [1, 1.35],
+    opacity: [0.85, 1],
+    delay: anime.stagger(220),
+    duration: 1100,
+    direction: "alternate",
+    easing: "easeInOutSine",
+    loop: true,
+  });
+
+  anime({
+    targets: ".metric-card",
+    translateY: function (_, index) {
+      return index % 2 === 0 ? [0, -10] : [0, 10];
     },
-    0
-  );
-
-  function init() {
-    introAnimation.play();
-    breathAnimation.play();
-    shadowAnimation.play();
-  }
-
-  init();
+    duration: 2800,
+    delay: anime.stagger(260),
+    direction: "alternate",
+    easing: "easeInOutSine",
+    loop: true,
+  });
 })();
